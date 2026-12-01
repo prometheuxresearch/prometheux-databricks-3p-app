@@ -14,13 +14,57 @@
        pointed at a customer's self-hosted Supabase without a rebuild. No-op in
        hosted prod (empty config => hosted defaults). See public/config.js. -->
   <script src="/config.js"></script>
-  <script type="module" crossorigin src="/assets/mf-entry-bootstrap-0-e97bd5bf.js"></script>
+  <!-- The title font (Roobert, declared once in src/index.css): fetch it with the page
+       so the sign-in title and home greeting don't render in a fallback font first. -->
+  <link rel="preload" href="/RoobertTRIALVF.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- BYOC per-user frontend builds: paint the right backdrop (and, when signed in,
+       an "Opening your workspace…" loader) before the app's JavaScript arrives, so a
+       page load never flashes white. Does nothing unless config.js sets
+       FRONTEND_BUILD — hosted SaaS, Snowflake and Databricks never do. Inline copy of
+       decideBootBackdrop() in src/shared/config/bootBackdrop.ts; bootBackdrop.test.ts
+       runs this script against the same cases. The app removes it in its first
+       render (src/shared/hooks/useClearBootBackdrop.ts). -->
+  <script id="px-boot-backdrop">
+    (function () {
+      var cfg = window.__PMTX_CONFIG__ || {};
+      if (!cfg.FRONTEND_BUILD) return;
+      var url = cfg.SUPABASE_URL || "https://auth.prometheux.ai";
+      var key = "sb-" + (url.split("//")[1] || "").split(".")[0] + "-auth-token";
+      var session = null;
+      var theme = null;
+      try { session = localStorage.getItem(key); } catch (e) {}
+      try {
+        var pref = JSON.parse(localStorage.getItem("theme-preference") || "null");
+        theme = pref && pref.state ? pref.state.theme : null;
+      } catch (e) {}
+      var mode = !session ? "signin" : theme === "light" ? "app-light" : "app-dark";
+      var root = document.documentElement;
+      root.setAttribute("data-px-boot", mode);
+      var light = "linear-gradient(180deg, hsl(42 30% 96%) 0%, hsl(200 24% 94%) 45%, hsl(214 42% 88%) 100%)";
+      var css =
+        "html[data-px-boot=signin],html[data-px-boot=signin] body{background:" + light + " fixed}" +
+        "html[data-px-boot=app-light],html[data-px-boot=app-light] body{background:hsl(0 0% 98%)}" +
+        "html[data-px-boot=app-dark],html[data-px-boot=app-dark] body{background:hsl(0 0% 4%)}" +
+        "html[data-px-boot^=app]::after{content:'Opening your workspace…';position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding-top:60px;font:14px/20px Inter,system-ui,-apple-system,sans-serif}" +
+        "html[data-px-boot^=app]::before{content:'';position:fixed;left:50%;top:50%;width:24px;height:24px;margin:-22px 0 0 -12px;box-sizing:border-box;border-radius:50%;border:2px solid;z-index:2147483647;animation:px-boot-spin 1s linear infinite}" +
+        "html[data-px-boot=app-light]::after{background:hsl(0 0% 98%);color:hsl(0 0% 45%)}" +
+        "html[data-px-boot=app-light]::before{border-color:hsl(0 0% 45% / .3);border-top-color:hsl(217 91% 60%)}" +
+        "html[data-px-boot=app-dark]::after{background:hsl(0 0% 4%);color:hsl(0 0% 64%)}" +
+        "html[data-px-boot=app-dark]::before{border-color:hsl(0 0% 64% / .3);border-top-color:hsl(0 0% 98%)}" +
+        "@keyframes px-boot-spin{to{transform:rotate(360deg)}}";
+      var style = document.createElement("style");
+      style.id = "px-boot-style";
+      style.textContent = css;
+      document.head.appendChild(style);
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/mf-entry-bootstrap-0-ae93c9d9.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/utils-BIu3Dm-s.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DOfHHpvv.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-C2eXfJ9g.css">
   <meta name="build-number" content="local">
-  <meta name="build-commit" content="d6b4856">
-  <meta name="build-time" content="2026-12-01T10:03:48.608Z">
-<link rel="modulepreload" crossorigin href="/assets/hostInit-Bqq_QBbl.js"><link rel="modulepreload" crossorigin href="/assets/index-CXm_pxWp.js"><link rel="modulepreload" crossorigin href="/remoteEntry-CFDzIfJx.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf-localSharedImportMap___mfe_internal__host__mf_owner__1-BTvuQ0Nn.js"><link rel="modulepreload" crossorigin href="/assets/helpers-Ey6guBTy.js"><link rel="modulepreload" crossorigin href="/assets/vite-preload-helper-7y9sWmk5.js"><link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare___mf_0_tanstack_mf_1_react_mf_2_query__loadShare__.js-DtkEuH9A.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare__react_mf_2_dom_mf_1_client__loadShare__.js-GWSgPSkB.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare__react_mf_2_dom__loadShare__.js-CJkynes6.js"><link rel="modulepreload" crossorigin href="/assets/dist-D7ksOfYT.js"></head>
+  <meta name="build-commit" content="32770bb">
+  <meta name="build-time" content="2026-12-01T10:04:47.444Z">
+<link rel="modulepreload" crossorigin href="/assets/hostInit-Bqq_QBbl.js"><link rel="modulepreload" crossorigin href="/assets/index-nLsHZxqP.js"><link rel="modulepreload" crossorigin href="/remoteEntry-CFDzIfJx.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf-localSharedImportMap___mfe_internal__host__mf_owner__1-BTvuQ0Nn.js"><link rel="modulepreload" crossorigin href="/assets/helpers-Ey6guBTy.js"><link rel="modulepreload" crossorigin href="/assets/vite-preload-helper-7y9sWmk5.js"><link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare___mf_0_tanstack_mf_1_react_mf_2_query__loadShare__.js-DtkEuH9A.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare__react_mf_2_dom_mf_1_client__loadShare__.js-GWSgPSkB.js"><link rel="modulepreload" crossorigin href="/assets/_virtual_mf___mfe_internal__host__mf_owner__172032095131637__loadShare__react_mf_2_dom__loadShare__.js-CJkynes6.js"><link rel="modulepreload" crossorigin href="/assets/dist-D7ksOfYT.js"></head>
 
 <body>
   <div id="root"></div>
