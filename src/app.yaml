@@ -55,3 +55,6 @@ egress:
     # Prometheux Cloud reasoning backend (Vadalog engine, ontology APIs).
     # Browser-side only; server.js does not contact this host directly.
     - "api.prometheux.ai"
+    # Prometheux platform backend (reasoning engine, APIs, notebook).
+    # Browser-side only; server.js does not contact this host directly.
+    - "platform.onpx.ai"

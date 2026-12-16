@@ -63,6 +63,8 @@ app.use(
           'https://api.prometheux.ai',
           'wss://api.prometheux.ai',
           'https://auth.prometheux.ai',
+          'https://platform.onpx.ai',
+          'wss://platform.onpx.ai',
         ],
         'worker-src':   ["'self'", 'blob:'],
         'frame-ancestors': ["'self'"],
